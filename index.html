@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURAL BREACH | AI Escape Room</title>
+    <meta name="description" content="An immersive cyberpunk AI escape room — solve neural puzzles to breach the system core.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Overlays -->
+        <div class="scanlines"></div>
+        <div class="vignette"></div>
+        <div id="error-flash"></div>
+
+        <!-- Credits Overlay -->
+        <div id="credits-screen" class="hidden">
+            <div class="credits-content">
+                <h1 class="glitch-text">SYSTEM_BREACHED</h1>
+                <div class="credits-list">
+                    <p class="role">LEAD OPERATIVE</p>
+                    <p class="name">USER</p>
+                    <p class="role">AI SYSTEM ARCHITECT</p>
+                    <p class="name">ANTIGRAVITY</p>
+                    <p class="role">INTERFACE DESIGN</p>
+                    <p class="name">NEURAL_NET_v2.0</p>
+                    <p class="role">PUZZLE LOGIC</p>
+                    <p class="name">PROCEDURAL_CORE</p>
+                </div>
+                <div class="status-msg">INITIALIZING NEXT SECTOR...</div>
+            </div>
+        </div>
+
+        <!-- HUD Header -->
+        <header class="hud-header">
+            <div class="logo">NEURAL BREACH <span class="v-tag">v2.0.4</span></div>
+            <div class="room-status">
+                <span><span class="label">LOCATION:</span><span id="room-name" class="value">DIGITAL VOID</span></span>
+                <span><span class="label">THREAT:</span><span id="threat-level" class="value threat-low pulse">LOW</span></span>
+            </div>
+            <div class="timer" id="game-timer">00:00:00</div>
+        </header>
+
+        <main class="game-container">
+            <!-- Visual Viewport -->
+            <section class="viewport-section">
+                <div id="room-viewport" class="room-viewport">
+                    <canvas id="three-canvas"></canvas>
+
+                    <!-- Floating particles -->
+                    <div class="particles-container" id="particles-container"></div>
+
+                    <div class="ai-overlay">
+                        <div class="glitch-text" data-text="SYSTEM COMPROMISED">SYSTEM COMPROMISED</div>
+                    </div>
+                    <div id="room-objects"></div>
+                </div>
+
+                <!-- Inventory Sidebar -->
+                <aside class="inventory-section">
+                    <h3>◈ STORAGE_BANK</h3>
+                    <ul id="inventory-list">
+                        <li class="empty-slot">EMPTY</li>
+                    </ul>
+                </aside>
+            </section>
+
+            <!-- Terminal Section -->
+            <section class="terminal-section">
+                <div class="terminal-output" id="terminal-output">
+                    <div class="line dim">Establishing neural link...</div>
+                    <div class="line cyan">Success. System online.</div>
+                    <div class="line">Type 'help' to see available commands.</div>
+                </div>
+                <div class="terminal-input-line">
+                    <span class="prompt">▶</span>
+                    <input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false">
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer HUD -->
+        <footer class="hud-footer">
+            <div class="connection-stats">
+                LATENCY: 12ms &nbsp;|&nbsp; SIGNAL: 98% &nbsp;|&nbsp; SYNC: STABLE
+            </div>
+            <div class="hint-display" id="hint-text">
+                SCAN THE PERIMETER FOR ANOMALIES.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="puzzles.js" defer></script>
+    <script src="visuals.js" defer></script>
+    <script src="game.js" defer></script>
+</body>
+</html>
